@@ -87,7 +87,6 @@ export const clientCredentialsClient = async (
 		retry(async () => {
 			const handleRateLimit = async (): Promise<T> => {
 				while (retryLock) {
-					// eslint-disable-next-line no-await-in-loop -- waiting for rate limit
 					await retryLock[0]
 					if (Date.now() >= ((retryLock as Lock | undefined)?.[1] ?? 0))
 						retryLock = undefined

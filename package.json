@@ -21,7 +21,7 @@
 	"scripts": {
 		"build": "tsc",
 		"watch": "dum build -- -w",
-		"lint": "eslint --max-warnings 0 --ext cjs,ts .",
+		"lint": "eslint --max-warnings 0",
 		"lint:dev": "dum lint -- --cache"
 	},
 	"dependencies": {
@@ -33,6 +33,7 @@
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
+		"@eslint/js": "^10.0.1",
 		"@tsconfig/node26": "^26.0.2",
 		"@types/escape-html": "^1.0.4",
 		"@types/eslint": "^9.6.1",
@@ -41,6 +42,7 @@
 		"@types/nodemailer": "^6.4.24",
 		"esbuild": "~0.28.2",
 		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-prettier": "^5.5.7",
 		"prettier": "^3.10.3",
 		"typescript": "npm:@typescript/typescript6",

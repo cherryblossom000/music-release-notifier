@@ -40,13 +40,11 @@ let lastCheckedString: string | undefined
 try {
 	lastCheckedString = await readFile(lastCheckedFile, 'utf8')
 } catch (error) {
-	if (
-		!(
-			error instanceof Error &&
-			'code' in error &&
-			(error as {code: unknown}).code === 'ENOENT'
-		)
-	)
+	if (!(
+		error instanceof Error &&
+		'code' in error &&
+		(error as {code: unknown}).code === 'ENOENT'
+	))
 		throw error
 }
 const lastChecked =
@@ -100,8 +98,7 @@ else {
 		})
 
 		return total > items.length
-			? // eslint-disable-next-line unicorn/prefer-spread -- avoids .flat()
-			  items.concat(
+			? items.concat(
 					...(await Promise.all(
 						Array.from(
 							{length: Math.ceil((total - items.length) / 50)},
@@ -115,7 +112,7 @@ else {
 								).items,
 						),
 					)),
-			  )
+				)
 			: items
 	}
 
