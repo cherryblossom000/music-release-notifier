@@ -6,7 +6,7 @@ import {inspect} from 'node:util'
 import escapeHTML from 'escape-html'
 import * as nodemailer from 'nodemailer'
 import * as yaml from 'js-yaml'
-import {z} from 'zod'
+import * as v from 'valibot'
 import * as Spotify from './spotify.js'
 import 'dotenv/config'
 
@@ -50,7 +50,7 @@ try {
 const lastChecked =
 	lastCheckedString === undefined
 		? undefined
-		: z.number().parse(Number(lastCheckedString))
+		: v.parse(v.number(), Number(lastCheckedString))
 
 const newLastCheckedDate = new Date()
 console.log('Now:', newLastCheckedDate)
@@ -70,17 +70,16 @@ else {
 		email,
 		country = 'AU',
 		artists: subscribedArtists,
-	} = z
-		.object({
-			email: z.string(),
-			country: z.string().optional(),
-			artists: z.array(z.string().length(22)),
-		})
-		.parse(
-			await yaml.load(
-				await readFile(path.join(configFolder, 'subscriptions.yaml'), 'utf8'),
-			),
-		)
+	} = v.parse(
+		v.object({
+			email: v.string(),
+			country: v.optional(v.string()),
+			artists: v.array(v.pipe(v.string(), v.length(22))),
+		}),
+		await yaml.load(
+			await readFile(path.join(configFolder, 'subscriptions.yaml'), 'utf8'),
+		),
+	)
 
 	const spotify = await Spotify.clientCredentialsClient(
 		process.env.SPOTIFY_CLIENT_ID!,
