@@ -18,8 +18,8 @@ importers:
         specifier: ^4.3.3
         version: 4.3.3
       nodemailer:
-        specifier: ^6.10.1
-        version: 6.10.1
+        specifier: ^11.1.0
+        version: 11.1.0
       undici:
         specifier: ^8.14.1
         version: 8.14.1
@@ -45,9 +45,6 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
-      '@types/nodemailer':
-        specifier: ^6.4.24
-        version: 6.4.24
       esbuild:
         specifier: ~0.28.2
         version: 0.28.2
@@ -335,9 +332,6 @@ packages:
 
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
-
-  '@types/nodemailer@6.4.24':
-    resolution: {integrity: sha512-Ww4u0rT9wQNXh4JiQaIwx3QWdcOFXzOjQA2zc+jtFYNmQiT4mIUqcDin51bDFdkzKubFnQCZNK7FIHlPKQ/q9w==}
 
   '@typescript-eslint/eslint-plugin@8.77.0':
     resolution: {integrity: sha512-qmuBlHsAtV301V38eoukXa5A61kTrAk3RCl0CDdoHryCo3z0Sq0+o8KqtYoLFSX5BtSYprI8BabtDa9CYXjyLA==}
@@ -760,9 +754,9 @@ packages:
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
-  nodemailer@6.10.1:
-    resolution: {integrity: sha512-Z+iLaBGVaSjbIzQ4pX6XV41HrooLsQ10ZWPUehGmuantvzWoDVBnmsdUcOIDM1t+yPor5pDhVlDESgOMEGxhHA==}
-    engines: {node: '>=6.0.0'}
+  nodemailer@11.1.0:
+    resolution: {integrity: sha512-Bg69Z1Pb+k6fYoeoyJsNLmRWflW+sINpDq8+Ad5QDyEOT32qk/NpH6elDIqkrcEe7PHLrlRN+RJZp6z0nDFN0w==}
+    engines: {node: '>=20.0.0'}
 
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
@@ -1057,10 +1051,6 @@ snapshots:
   '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
-
-  '@types/nodemailer@6.4.24':
-    dependencies:
-      '@types/node': 26.6.12
 
   '@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0)':
     dependencies:
@@ -1465,7 +1455,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  nodemailer@6.10.1: {}
+  nodemailer@11.1.0: {}
 
   optionator@0.9.4:
     dependencies:
